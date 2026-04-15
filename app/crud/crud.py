@@ -64,3 +64,18 @@ def get_pivot_data(db: Session):
     .join(OrderDetail, Order.orderNumber == OrderDetail.orderNumber)\
     .group_by(Customer.customerName, extract('month', Order.orderDate))\
     .all()
+
+def get_summary_stats(db: Session):
+    total_customers = db.query(func.count(Customer.customerNumber)).scalar() or 0
+    total_products = db.query(func.count(Product.productCode)).scalar() or 0
+    total_orders = db.query(func.count(Order.orderNumber)).scalar() or 0
+    total_revenue = db.query(
+        func.sum(OrderDetail.quantityOrdered * OrderDetail.priceEach)
+    ).scalar() or 0
+    
+    return {
+        "total_customers": total_customers,
+        "total_products": total_products,
+        "total_orders": total_orders,
+        "total_revenue": float(total_revenue)
+    }

@@ -36,3 +36,7 @@ def stats_product(db: Session = Depends(get_db)):
 def stats_pivot(db: Session = Depends(get_db)):
     raw_data = crud.get_pivot_data(db)
     return services.format_pivot_data(raw_data)
+
+@router.get("/stats/summary")
+def stats_summary(db: Session = Depends(get_db)):
+    return crud.get_summary_stats(db)

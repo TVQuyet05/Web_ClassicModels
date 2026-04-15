@@ -3,62 +3,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ClassicModels Dashboard</title>
+    <title>ClassicModels Analytics</title>
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
 </head>
 <body>
-    <div class="container">
-        <h1>ClassicModels Analytics Dashboard</h1>
-        
-        <div class="section search-section">
-            <h2>Search Orders</h2>
-            <form id="search-form">
-                <input type="text" id="customer_name" placeholder="Customer Name">
-                <input type="date" id="from_date" placeholder="From Date">
-                <input type="date" id="to_date" placeholder="To Date">
-                <button type="submit">Search</button>
-            </form>
-            <div style="overflow-x:auto;">
-                <table id="search-results-table">
-                    <thead>
-                        <tr>
-                            <th>Order No</th>
-                            <th>Date</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
+    <div class="layout-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-chart-pie"></i> ClassicModels
             </div>
-        </div>
+            <ul class="nav-links">
+                <li class="active" data-tab="dashboard">
+                    <i class="fa-solid fa-house"></i> Dashboard
+                </li>
+                <li data-tab="search">
+                    <i class="fa-solid fa-magnifying-glass"></i> Tra cứu đơn hàng
+                </li>
+                <li data-tab="pivot">
+                    <i class="fa-solid fa-table"></i> Bảng Pivot (Matrix)
+                </li>
+            </ul>
+        </aside>
 
-        <div class="section charts-section">
-            <div class="chart-container">
-                <h2>Revenue by Customer (Top 10)</h2>
-                <canvas id="customerChart"></canvas>
-            </div>
-            <div class="chart-container">
-                <h2>Revenue Over Time (Months)</h2>
-                <canvas id="timeChart"></canvas>
-            </div>
-        </div>
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <h2>Hệ thống Thống kê & Phân tích Dữ liệu</h2>
+            </header>
 
-        <div class="section pivot-section">
-            <h2>Revenue Pivot Table (Customer vs Month)</h2>
-            <div style="overflow-x:auto;">
-                <table id="pivot-table">
-                    <thead>
-                        <tr id="pivot-head"></tr>
-                    </thead>
-                    <tbody id="pivot-body">
-                    </tbody>
-                </table>
-            </div>
-        </div>
+            <!-- TAB 1: DASHBOARD -->
+            <section id="dashboard" class="tab-pane active">
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="card-icon blue"><i class="fa-solid fa-users"></i></div>
+                        <div class="card-info">
+                            <p>Tổng Khách Hàng</p>
+                            <h3 id="sum-customers">0</h3>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-icon green"><i class="fa-solid fa-box-open"></i></div>
+                        <div class="card-info">
+                            <p>Tổng Sản Phẩm</p>
+                            <h3 id="sum-products">0</h3>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-icon orange"><i class="fa-solid fa-cart-shopping"></i></div>
+                        <div class="card-info">
+                            <p>Tổng Đơn Hàng</p>
+                            <h3 id="sum-orders">0</h3>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-icon red"><i class="fa-solid fa-dollar-sign"></i></div>
+                        <div class="card-info">
+                            <p>Tổng Doanh Thu</p>
+                            <h3 id="sum-revenue">$0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <div class="chart-box full-width">
+                        <h3>Biểu đồ Doanh thu theo thời gian (Tháng)</h3>
+                        <canvas id="timeChart"></canvas>
+                    </div>
+                    <div class="chart-box">
+                        <h3>Top 10 Khách hàng (Doanh thu)</h3>
+                        <canvas id="customerChart"></canvas>
+                    </div>
+                    <div class="chart-box">
+                        <h3>Top 10 Sản phẩm (Doanh thu)</h3>
+                        <canvas id="productChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: SEARCH -->
+            <section id="search" class="tab-pane">
+                <div class="panel">
+                    <h2>Tìm kiếm Đơn Hàng</h2>
+                    <form id="search-form" class="search-form">
+                        <div class="form-group">
+                            <label>Tên Khách Hàng</label>
+                            <input type="text" id="customer_name" placeholder="Ví dụ: Mini Wheels">
+                        </div>
+                        <div class="form-group">
+                            <label>Từ ngày</label>
+                            <input type="date" id="from_date">
+                        </div>
+                        <div class="form-group">
+                            <label>Đến ngày</label>
+                            <input type="date" id="to_date">
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button type="submit" class="btn-primary"><i class="fa-solid fa-filter"></i> Lọc dữ liệu</button>
+                        </div>
+                    </form>
+                    
+                    <div class="table-responsive mt-20">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã Đơn</th>
+                                    <th>Ngày Đặt</th>
+                                    <th>Trạng Thái</th>
+                                </tr>
+                            </thead>
+                            <tbody id="search-results-body">
+                                <tr><td colspan="3" class="text-center">Sử dụng bộ lọc để tìm kiếm</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: PIVOT -->
+            <section id="pivot" class="tab-pane">
+                <div class="panel">
+                    <h2>Bảng Phân tích (Pivot Table)</h2>
+                    <p class="text-muted">Phân bổ doanh thu của các Khách hàng theo Từng tháng</p>
+                    <div class="table-responsive mt-20">
+                        <table class="data-table pivot-table">
+                            <thead>
+                                <tr id="pivot-head"></tr>
+                            </thead>
+                            <tbody id="pivot-body">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
     </div>
-    
-    <script src="/static/js/main.js"></script>
+
+    <script src="/static/js/main.js?v=2"></script>
 </body>
 </html>
