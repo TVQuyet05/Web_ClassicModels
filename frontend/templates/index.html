@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassicModels Dashboard</title>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>ClassicModels Analytics Dashboard</h1>
+        
+        <div class="section search-section">
+            <h2>Search Orders</h2>
+            <form id="search-form">
+                <input type="text" id="customer_name" placeholder="Customer Name">
+                <input type="date" id="from_date" placeholder="From Date">
+                <input type="date" id="to_date" placeholder="To Date">
+                <button type="submit">Search</button>
+            </form>
+            <div style="overflow-x:auto;">
+                <table id="search-results-table">
+                    <thead>
+                        <tr>
+                            <th>Order No</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section charts-section">
+            <div class="chart-container">
+                <h2>Revenue by Customer (Top 10)</h2>
+                <canvas id="customerChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h2>Revenue Over Time (Months)</h2>
+                <canvas id="timeChart"></canvas>
+            </div>
+        </div>
+
+        <div class="section pivot-section">
+            <h2>Revenue Pivot Table (Customer vs Month)</h2>
+            <div style="overflow-x:auto;">
+                <table id="pivot-table">
+                    <thead>
+                        <tr id="pivot-head"></tr>
+                    </thead>
+                    <tbody id="pivot-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
